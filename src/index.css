@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: #F7F7F5;
+  --color-foreground: #111111;
+  --color-muted: #6B6B6B;
+  --color-card: #FFFFFF;
+  --color-border: #E5E5E5;
+  --color-accent: #2563EB;
+  --color-accent-soft: #DBEAFE;
+  
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  ::selection {
+    @apply bg-accent text-white;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 12s infinite ease-in-out;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  /* Hardened gradient-text treatment.
+     Tailwind's `text-transparent bg-clip-text` combo depends on the
+     browser correctly clipping the background to the glyph shapes.
+     If that clip fails for any reason, `color: transparent` alone
+     leaves the text fully invisible. We set an explicit solid
+     `color` fallback first, then only remove it once we've confirmed
+     background-clip: text is actually supported. */
+  .text-gradient-accent {
+    color: #2563EB; /* fallback: solid accent blue, always visible */
+    background-image: linear-gradient(to right, #2563EB, #60A5FA);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .text-gradient-accent {
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}

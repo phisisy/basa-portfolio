@@ -1,0 +1,15 @@
+{
+  "title": "Bhill Gerard Baynosa Basa — Computer Science Student & Developer",
+  "description": "Computer Science student and full-stack developer building web, mobile, and backend products with React, Flutter, and PHP. View projects and get in touch.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.svg"
+  },
+  "accessibility": {
+    "addBypassLinks": true,
+    "ignoreReducedMotion": false
+  }
+}
