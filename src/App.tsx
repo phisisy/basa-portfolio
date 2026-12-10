@@ -1,74 +1,42 @@
-import { useEffect } from "react"
-import Lenis from "lenis"
-import { Navbar } from "./components/layout/Navbar"
-import { Footer } from "./components/layout/Footer"
-import { Cursor } from "./components/ui/Cursor"
-import { Home } from "./pages/Home"
-import { ProjectsPage } from "./pages/ProjectsPage"
-import { ProjectDetailPage } from "./pages/ProjectDetailPage"
-import { NotFound } from "./pages/NotFound"
-import { usePathname } from "./lib/router"
+import { useEffect, useState } from "react"
+import { MotionConfig } from "framer-motion"
+import { Desktop } from "./os/Desktop"
+import { MobileLauncher } from "./os/MobileLauncher"
+import { profile, projects, SOCIAL } from "./data"
+import { finishBoot } from "./boot"
 
-function Router() {
-  const pathname = usePathname()
+const DESKTOP_QUERY = "(min-width: 768px)"
 
-  // After navigating to a route that includes a same-page hash (e.g. the
-  // navbar sending "About" -> "/#about" from a non-home page), scroll the
-  // target section into view once it's mounted.
+function useIsDesktop() {
+  const [match, setMatch] = useState(() => window.matchMedia(DESKTOP_QUERY).matches)
   useEffect(() => {
-    if (pathname !== "/" || !window.location.hash) return
-    const id = window.location.hash.slice(1)
-    const el = document.getElementById(id)
-    if (el) {
-      // Let the Home page's sections mount first.
-      requestAnimationFrame(() => el.scrollIntoView({ behavior: "auto" }))
-    }
-  }, [pathname])
-
-  if (pathname === "/projects") return <ProjectsPage />
-
-  const projectSlugMatch = pathname.match(/^\/projects\/([^/]+)\/?$/)
-  if (projectSlugMatch) return <ProjectDetailPage slug={projectSlugMatch[1]} />
-
-  if (pathname === "/" || pathname === "") return <Home />
-
-  return <NotFound />
+    const mq = window.matchMedia(DESKTOP_QUERY)
+    const onChange = () => setMatch(mq.matches)
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [])
+  return match
 }
 
 export default function App() {
-  // Initialize Lenis for Smooth Scrolling
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    })
-
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    requestAnimationFrame(raf)
-
-    return () => {
-      lenis.destroy()
-    }
-  }, [])
-
+  const isDesktop = useIsDesktop()
+  useEffect(finishBoot, []) // the desktop is now in the DOM, so the boot splash can go
   return (
-    <div className="selection:bg-accent selection:text-white bg-background text-foreground font-sans">
-      <Cursor />
-      <Navbar />
-      <main>
-        <Router />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      {/* Plain-text summary for search engines and screen readers; the desktop itself is visual. */}
+      <div className="sr-only">
+        <h1>{profile.name} — {profile.title}</h1>
+        <p>{profile.tagline} {profile.bio[0]}</p>
+        <h2>Projects</h2>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.slug}>{p.title}. {p.summary}</li>
+          ))}
+        </ul>
+        <h2>Contact</h2>
+        <p>{SOCIAL.email} {SOCIAL.github}</p>
+      </div>
+      <main>{isDesktop ? <Desktop /> : <MobileLauncher />}</main>
+    </MotionConfig>
   )
 }

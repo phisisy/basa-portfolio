@@ -16,9 +16,12 @@ import {
   SiGit,
   SiGithub,
   SiFigma,
+  SiOllama,
+  SiClaude,
 } from "react-icons/si"
 import { VscVscode } from "react-icons/vsc"
 import { FaJava } from "react-icons/fa6"
+import { TbBrain, TbSparkles, TbTerminal2 } from "react-icons/tb"
 
 export type SkillItem = {
   name: string
@@ -33,6 +36,16 @@ export type SkillCategory = {
 
 // Technology, grouped by category rather than one long undifferentiated list.
 export const TECH_CATEGORIES: SkillCategory[] = [
+  {
+    label: "AI TOOLS & MODELS",
+    items: [
+      { name: "Ollama", Icon: SiOllama, color: "#efe8f1" },
+      { name: "Qwen3", Icon: TbBrain, color: "#b095ff" },
+      { name: "Codex", Icon: TbTerminal2, color: "#a6baff" },
+      { name: "Claude", Icon: SiClaude, color: "#efac8f" },
+      { name: "Antigravity", Icon: TbSparkles, color: "#8adcbb" },
+    ],
+  },
   {
     label: "FRONTEND",
     items: [

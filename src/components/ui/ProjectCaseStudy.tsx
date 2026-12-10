@@ -1,5 +1,4 @@
 import type { Project } from "../../data/projects"
-import { Magnetic } from "./Magnetic"
 import { SocialLink } from "./SocialLink"
 import { Badge } from "./Badge"
 import { ArrowUpRight, CheckIcon, GithubIcon } from "./Icons"
@@ -12,21 +11,21 @@ export const ProjectCaseStudy = ({ project }: { project: Project }) => {
   return (
     <>
       {project.featured && (
-        <span className="inline-block rounded-full bg-accent text-white px-3 py-1 mb-3 text-xs font-bold tracking-widest uppercase">
+        <span className="inline-block rounded-full bg-accent-soft text-accent px-3 py-1 mb-3 text-xs font-bold tracking-widest uppercase">
           Featured Project
         </span>
       )}
       <div className="text-xs font-bold tracking-widest text-muted uppercase mb-3">
         {project.id} — {project.category}
       </div>
-      <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight mb-3">
+      <h2 className="font-display text-3xl font-bold tracking-tight mb-3">
         {project.title}
       </h2>
       <div className="text-sm text-muted mb-1">{project.meta}</div>
       <div className="text-sm font-medium text-foreground/80 mb-8">{project.role}</div>
 
       {project.image && (
-        <div className="w-full aspect-video rounded-2xl overflow-hidden border border-border bg-gray-100 mb-10">
+        <div className="w-full aspect-video rounded-2xl overflow-hidden border border-border bg-card mb-10">
           <img
             src={project.image}
             alt={`${project.title} thumbnail`}
@@ -129,16 +128,14 @@ export const ProjectCaseStudy = ({ project }: { project: Project }) => {
           <div className="text-xs font-bold tracking-widest text-accent uppercase mb-3">12 — Links</div>
           <div className="flex flex-wrap items-center gap-4">
             {project.link && (
-              <Magnetic>
                 <a
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-full bg-foreground text-white px-6 py-3 font-medium transition-transform hover:bg-accent"
+                  className="flex items-center gap-2 rounded-full bg-accent text-white px-6 py-3 font-medium hover:brightness-110"
                 >
                   View Live Project <ArrowUpRight />
                 </a>
-              </Magnetic>
             )}
             {project.github && (
               <SocialLink href={project.github} icon={<GithubIcon />} label="GitHub" />

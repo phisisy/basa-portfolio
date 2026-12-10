@@ -1,11 +1,6 @@
-import { useEffect } from "react"
-import { AnimatePresence, motion } from "framer-motion"
-import { CloseIcon } from "./Icons"
+import { useEffect, useRef } from "react"
+import { TbX } from "react-icons/tb"
 
-// A minimal image lightbox: click to open, ESC/backdrop/close-button to
-// close, focus trapped by locking body scroll while open. Used for the
-// certification image so it can be inspected at full size without making
-// it huge inline on the page.
 export const Lightbox = ({
   src,
   alt,
@@ -17,55 +12,33 @@ export const Lightbox = ({
   open: boolean
   onClose: () => void
 }) => {
+  const ref = useRef<HTMLDialogElement>(null)
+
   useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose()
-    document.addEventListener("keydown", onKey)
-    document.body.style.overflow = "hidden"
-    return () => {
-      document.removeEventListener("keydown", onKey)
-      document.body.style.overflow = ""
-    }
-  }, [open, onClose])
+    const dialog = ref.current
+    if (!open || !dialog) return
+
+    dialog.showModal()
+    return () => dialog.close()
+  }, [open])
 
   return (
-    <AnimatePresence>
+    <dialog
+      ref={ref}
+      aria-label={alt}
+      aria-modal="true"
+      className="certificate-lightbox"
+      onCancel={(event) => { event.preventDefault(); onClose() }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
+    >
       {open && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={alt}
-          className="fixed inset-0 z-[80] flex items-center justify-center p-6"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-foreground/80 backdrop-blur-sm"
-          />
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close image"
-            className="absolute top-6 right-6 z-10 flex items-center justify-center w-10 h-10 rounded-full bg-white shadow-md border border-border hover:bg-gray-50"
-          >
-            <CloseIcon />
+        <>
+          <img src={src} alt={alt} />
+          <button type="button" autoFocus className="lightbox-close" onClick={onClose} aria-label="Close image">
+            <TbX aria-hidden />
           </button>
-          <motion.img
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.25, ease: [0.33, 1, 0.68, 1] }}
-            src={src}
-            alt={alt}
-            className="relative z-10 max-w-full max-h-[85vh] rounded-xl border border-white/10 shadow-2xl object-contain"
-          />
-        </motion.div>
+        </>
       )}
-    </AnimatePresence>
+    </dialog>
   )
 }
