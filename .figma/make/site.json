@@ -1,6 +1,6 @@
 {
-  "title": "Bhill Gerard Baynosa Basa — Computer Science Student & Developer",
-  "description": "Computer Science student and full-stack developer building web, mobile, and backend products with React, Flutter, and PHP. View projects and get in touch.",
+  "title": "Bhill Gerard Basa — Computer Science Student & Full-Stack Developer",
+  "description": "Portfolio of Bhill Gerard Basa, a Computer Science student and full-stack developer from the Philippines. See CampusCare and Drip Coffee, and get in touch.",
   "language": "en",
   "robots": {
     "index": true
@@ -11,5 +11,8 @@
   "accessibility": {
     "addBypassLinks": true,
     "ignoreReducedMotion": false
+  },
+  "openGraph": {
+    "image": "https://basa-portfolio.vercel.app/og-image.jpg"
   }
 }

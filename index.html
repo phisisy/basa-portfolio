@@ -7,7 +7,47 @@
     <!-- Title/description/OG tags and robots are sourced from
          .figma/make/site.json at build time — edit that file, not this one,
          to avoid duplicate/conflicting meta tags. -->
-    <title>Bhill Gerard Baynosa Basa — Computer Science Student &amp; Developer</title>
+    <title>Bhill Gerard Basa — Computer Science Student &amp; Full-Stack Developer</title>
+    <!-- Search and link-preview tags that site.json doesn't cover (it adds description, og:title,
+         og:description, og:image and twitter:card/image). Keep the URL in step with site.json. -->
+    <link rel="canonical" href="https://basa-portfolio.vercel.app/" />
+    <meta name="author" content="Bhill Gerard Baynosa Basa" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://basa-portfolio.vercel.app/" />
+    <meta property="og:site_name" content="Bhill Gerard Basa — Portfolio" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bhill Gerard Basa's portfolio, styled as an Ubuntu desktop" />
+    <meta property="profile:first_name" content="Bhill Gerard" />
+    <meta property="profile:last_name" content="Basa" />
+    <meta name="twitter:title" content="Bhill Gerard Basa — Computer Science Student &amp; Full-Stack Developer" />
+    <meta name="twitter:description" content="Portfolio of Bhill Gerard Basa, a Computer Science student and full-stack developer from the Philippines." />
+    <!-- Tells Google who this page is about, including the "Bhill Gerard Basa" spelling people search for. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://basa-portfolio.vercel.app/",
+        "name": "Bhill Gerard Basa — Portfolio",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://basa-portfolio.vercel.app/#person",
+          "name": "Bhill Gerard Baynosa Basa",
+          "alternateName": ["Bhill Gerard Basa", "Bhill Basa"],
+          "givenName": "Bhill Gerard",
+          "familyName": "Basa",
+          "jobTitle": "Computer Science Student & Full-Stack Developer",
+          "description": "Computer Science student and full-stack developer from the Philippines who builds web and mobile apps with React, Flutter, PHP and MySQL.",
+          "url": "https://basa-portfolio.vercel.app/",
+          "image": "https://basa-portfolio.vercel.app/bhill-gerard-basa.webp",
+          "email": "mailto:bhillbasa283@gmail.com",
+          "address": { "@type": "PostalAddress", "addressCountry": "PH" },
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Gordon College" },
+          "knowsAbout": ["React", "Flutter", "PHP", "MySQL", "Firebase", "Full-stack web development", "Mobile app development"],
+          "sameAs": ["https://github.com/phisisy", "https://www.facebook.com/bhill.basa.39"]
+        }
+      }
+    </script>
     <meta name="theme-color" content="#130e1a" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <!-- Inline so the splash can paint before the app finishes loading. Shown to everyone;
@@ -69,7 +109,19 @@
       <div class="boot-name">bhill@portfolio</div>
       <div class="boot-dots"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>Bhill Gerard Baynosa Basa</h1>
+        <p>Bhill Gerard Basa is a Computer Science student and full-stack developer from the Philippines who builds web and mobile apps with React, Flutter, PHP and MySQL.</p>
+        <h2>Projects</h2>
+        <ul>
+          <li><a href="/projects/campuscare">CampusCare</a>: a real-time emergency medical alert platform for university campuses, with one-tap SOS alerts and an AI first aid assistant.</li>
+          <li><a href="/projects/drip-coffee">Drip Coffee</a>: an online coffee ordering system with an AI-powered assistant.</li>
+        </ul>
+        <h2>Contact</h2>
+        <p><a href="mailto:bhillbasa283@gmail.com">bhillbasa283@gmail.com</a> · <a href="https://github.com/phisisy">GitHub</a></p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
     <!-- figma:body-end -->
   </body>

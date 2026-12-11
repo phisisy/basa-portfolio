@@ -268,6 +268,21 @@ await step("unknown project slug shows 404", async () => {
   await shown(notFound(page))
 })
 
+await step("SEO: name in title, Person data, per-project titles, 404 noindex, robots + sitemap", async () => {
+  await page.goto(BASE + "/")
+  assert.match(await page.title(), /^Bhill Gerard Basa/)
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())
+  assert.ok(ld.mainEntity.alternateName.includes("Bhill Gerard Basa"), "Person data should list the searched name")
+  assert.equal(await page.locator('meta[name="robots"]').count(), 0)
+  await page.goto(BASE + "/projects/campuscare")
+  await page.waitForFunction(() => document.title.startsWith("CampusCare"))
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://basa-portfolio.vercel.app/projects/campuscare")
+  await page.goto(BASE + "/no-such-page")
+  await page.waitForFunction(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") === "noindex")
+  assert.match(await (await page.request.get(BASE + "/robots.txt")).text(), /Sitemap: https:\/\/basa-portfolio\.vercel\.app\/sitemap\.xml/)
+  assert.match(await (await page.request.get(BASE + "/sitemap.xml")).text(), /\/projects\/drip-coffee</)
+})
+
 // ---------------- mobile ----------------
 const phone = await newPage({ width: 375, height: 812 }, { isMobile: true, hasTouch: true })
 const apps = phone.getByRole("region", { name: "Applications" })

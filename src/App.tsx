@@ -4,6 +4,7 @@ import { Desktop } from "./os/Desktop"
 import { MobileLauncher } from "./os/MobileLauncher"
 import { profile, projects, SOCIAL } from "./data"
 import { finishBoot } from "./boot"
+import { usePageHead } from "./lib/usePageHead"
 
 const DESKTOP_QUERY = "(min-width: 768px)"
 
@@ -20,6 +21,7 @@ function useIsDesktop() {
 
 export default function App() {
   const isDesktop = useIsDesktop()
+  usePageHead()
   useEffect(finishBoot, []) // the desktop is now in the DOM, so the boot splash can go
   return (
     <MotionConfig reducedMotion="user">

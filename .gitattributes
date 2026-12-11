@@ -143,3 +143,6 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# The link-preview image must be a real file on Vercel (it does not fetch LFS objects).
+public/og-image.jpg -filter -diff -merge -text
