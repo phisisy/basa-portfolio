@@ -9,7 +9,8 @@ export const profile = {
   location: "Based in the Philippines",
   availability: "Available for freelance projects & internship opportunities",
   image: profileImage,
-  tagline: "I build digital products people actually use.",
+  tagline:
+    "I build full-stack web and mobile apps with React, Flutter, PHP and MySQL, like a one-tap emergency SOS app for university students and a coffee ordering site with an AI chatbot.",
   bio: [
     "I'm a Computer Science student who builds practical, working software — web apps, mobile apps, backend systems, and AI-powered features. I focus on understanding the actual problem first, then design, build, test, and refine the solution — I care as much about how something works as how it looks.",
     "Right now I'm deepening my skills in full-stack development and Flutter, and I'm looking for freelance projects, internships, and collaborations where I can build real products for real people.",
