@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { TbArrowLeft, TbBrandUbuntu, TbGridDots, TbTerminal2 } from "react-icons/tb"
 import { profile } from "../data"
 import { navigate, usePathname } from "../lib/router"
-import { APPS, AppIcon, appById } from "./apps"
+import { APPS, AppIcon, ICON_CREDIT, appById } from "./apps"
 import { projectSlugFrom } from "./apps/Projects"
 import { isKnownPath, NotFoundDialog } from "./Desktop"
 import type { AppId } from "./windows"
@@ -71,6 +71,7 @@ export const MobileLauncher = () => {
             ))}
           </ul>
         </section>
+        <p className="icon-credit"><a href={ICON_CREDIT.href} target="_blank" rel="noopener noreferrer">{ICON_CREDIT.label}</a></p>
       </div>
 
       <AnimatePresence>
@@ -85,7 +86,7 @@ export const MobileLauncher = () => {
               <button ref={backButton} type="button" onClick={back} aria-label="Back">
                 <TbArrowLeft aria-hidden size={21} />
               </button>
-              <span><app.Icon aria-hidden /> {app.title}</span>
+              <span><img src={app.image} alt="" /> {app.title}</span>
             </header>
             <div className="window-body"><app.Component open={setActive} /></div>
           </motion.section>

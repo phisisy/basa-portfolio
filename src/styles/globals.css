@@ -173,13 +173,13 @@
   height: var(--icon-size);
   flex: none;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--icon-tint) 27%, transparent);
-  border-radius: 29%;
-  color: var(--icon-tint);
-  background: linear-gradient(150deg, color-mix(in srgb, var(--icon-tint) 23%, #2b2332), #241d2b 95%);
-  box-shadow: inset 0 1px 0 #ffffff15, 0 4px 11px #100c1a4c;
   transition: transform 260ms cubic-bezier(.2, .85, .3, 1.45), filter 200ms ease;
 }
+/* Real Yaru icons carry their own shape and colour, so no tinted tile behind them. */
+.app-icon img, .dock-grid-icon { width: 100%; height: 100%; filter: drop-shadow(0 3px 5px #0b071466); }
+.dock-grid-icon { width: 38px; height: 38px; }
+.icon-credit { margin-top: 16px; text-align: center; font-size: 10px; color: var(--color-muted); }
+.icon-credit a:hover { color: var(--color-accent); text-decoration: underline; }
 
 :is(.dock-app, .launcher-app, .desktop-shortcuts button):is(:hover, :focus-visible) .app-icon {
   transform: translateY(-3px) scale(1.07);
@@ -299,7 +299,7 @@
   font-size: 12px;
   font-weight: 650;
 }
-.window-app-name svg { width: 16px; height: 16px; color: #c3a8cb; }
+.window-app-name img { width: 18px; height: 18px; }
 .window-controls { display: flex; flex: none; gap: 7px; }
 
 .window-controls button {
@@ -619,7 +619,7 @@
 .mobile-sheet-title button { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; }
 .mobile-sheet-title button:hover { background: #ffffff15; }
 .mobile-sheet-title span { display: flex; align-items: center; gap: 7px; }
-.mobile-sheet-title span svg { width: 16px; height: 16px; color: var(--color-accent); }
+.mobile-sheet-title span img { width: 20px; height: 20px; }
 .mobile-sheet .window-body { container: desktop-window / inline-size; }
 
 @container desktop-window (max-width: 520px) {
@@ -639,7 +639,7 @@
   .desktop-dock { gap: 3px; padding: 6px; }
   .dock-app { min-height: 34px; }
   .desktop-dock .app-icon { --icon-size: 33px !important; }
-  .desktop-dock .app-icon svg { width: 17px; height: 17px; }
+  .dock-grid-icon { width: 30px; height: 30px; }
 }
 @media (max-height: 375px) {
   .desktop-dock { top: calc(var(--bar-height) + 4px); transform: none; animation: none; }

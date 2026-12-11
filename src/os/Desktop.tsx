@@ -5,7 +5,7 @@ import {
 } from "react-icons/tb"
 import { projects, profile, SOCIAL } from "../data"
 import { navigate, usePathname } from "../lib/router"
-import { APPS, AppIcon, appById } from "./apps"
+import { APPS, AppIcon, ICON_CREDIT, appById, appGridIcon } from "./apps"
 import { projectSlugFrom } from "./apps/Projects"
 import { focusedId, windowsReducer, type AppId } from "./windows"
 import { Window } from "./Window"
@@ -129,7 +129,7 @@ export const Desktop = () => {
         })}
         <button type="button" className="dock-app dock-overview" aria-label="Show applications" aria-expanded={overview}
           aria-controls="activities-overview" onClick={() => overview ? closeOverview() : setOverview(true)}>
-          <TbGridDots aria-hidden size={23} />
+          <img className="dock-grid-icon" src={appGridIcon} alt="" draggable={false} />
           <span className="dock-tooltip" aria-hidden>Show applications</span>
         </button>
       </nav>
@@ -179,6 +179,7 @@ export const Desktop = () => {
                   </li>
                 ))}
               </ul>
+              <p className="icon-credit"><a href={ICON_CREDIT.href} target="_blank" rel="noopener noreferrer">{ICON_CREDIT.label}</a></p>
             </motion.section>
           </motion.div>
         )}

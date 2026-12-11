@@ -163,7 +163,7 @@ export const Window = ({ win, app, focused, dispatch, onClose, onMinimize, open,
       <div className="window-titlebar" onPointerDown={onPointerDown} onPointerMove={onPointerMove}
         onLostPointerCapture={() => { drag.current = null }}
         onDoubleClick={(event) => { if (!(event.target as Element).closest("button")) toggleMaximize() }}>
-        <span className="window-app-name"><app.Icon aria-hidden /> {app.title}</span>
+        <span className="window-app-name"><img src={app.image} alt="" /> {app.title}</span>
         <div className="window-controls">
           <button type="button" onClick={onMinimize} aria-label={`Minimize ${app.title}`} title="Minimize"><TbMinus aria-hidden /></button>
           <button type="button" onClick={toggleMaximize} aria-label={`${win.maximized ? "Restore" : "Maximize"} ${app.title}`} title={win.maximized ? "Restore" : "Maximize"}>
