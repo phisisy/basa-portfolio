@@ -47,6 +47,7 @@ export const About = ({ open }: AppProps) => {
                 <span>
                   <strong>{project.title}</strong>
                   <small>{project.tags.join(" / ")}</small>
+                  <span className="about-project-summary">{project.summary}</span>
                 </span>
                 <TbArrowUpRight className="project-arrow" aria-hidden />
               </button>
