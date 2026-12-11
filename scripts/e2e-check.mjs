@@ -87,6 +87,22 @@ await step("desktop starts with no windows open", async () => {
   assert.equal(await page.locator(".window-workspace").getByRole("dialog").count(), 0)
 })
 
+await step("neofetch card shows the summary and its buttons open apps", async () => {
+  const card = page.getByRole("region", { name: /in brief/ })
+  await shown(card.getByText("Bhill Gerard Baynosa Basa"))
+  await card.getByRole("button", { name: "Copy email" }).click()
+  await shown(card.getByRole("button", { name: "Copied!" }))
+  await card.getByRole("button", { name: /^TESDA/ }).click()
+  await shown(dialog("Certifications"))
+  await gone(card) // fades away while a window is open
+  await dialog("Certifications").getByRole("button", { name: "Close Certifications" }).click()
+  await gone(dialog("Certifications"))
+  await card.getByRole("button", { name: "View projects" }).click()
+  await shown(dialog("Projects"))
+  await dialog("Projects").getByRole("button", { name: "Close Projects" }).click()
+  await gone(dialog("Projects"))
+})
+
 await step("About Me desktop icon opens About", async () => {
   await page.getByRole("navigation", { name: "Desktop shortcuts" }).getByRole("button", { name: "About Me" }).click()
   await shown(dialog("About Me"))

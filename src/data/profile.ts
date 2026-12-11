@@ -15,6 +15,7 @@ export const profile = {
     "I'm a Computer Science student who builds practical, working software — web apps, mobile apps, backend systems, and AI-powered features. I focus on understanding the actual problem first, then design, build, test, and refine the solution — I care as much about how something works as how it looks.",
     "Right now I'm deepening my skills in full-stack development and Flutter, and I'm looking for freelance projects, internships, and collaborations where I can build real products for real people.",
   ],
+  stack: ["React", "Flutter", "PHP", "MySQL"],
   highlights: ["Problem Solver", "Full-Stack Developer", "UI/UX Enthusiast", "Continuous Learner"],
 }
 

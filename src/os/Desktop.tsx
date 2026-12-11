@@ -9,6 +9,7 @@ import { APPS, AppIcon, ICON_CREDIT, appById, appGridIcon } from "./apps"
 import { projectSlugFrom } from "./apps/Projects"
 import { focusedId, windowsReducer, type AppId } from "./windows"
 import { Window } from "./Window"
+import { Neofetch } from "./Neofetch"
 import { formatDay, formatTime, useClock } from "./useClock"
 
 const SHORTCUTS = ["about", "projects", "skills", "contact"] as const
@@ -145,6 +146,11 @@ export const Desktop = () => {
           )
         })}
       </nav>
+
+      {/* Fades out while any window is open, so it never peeks out half-covered. */}
+      <div className="desktop-center" data-covered={wins.some((win) => !win.minimized)} inert={overview || wins.some((win) => !win.minimized)}>
+        <Neofetch open={open} />
+      </div>
 
       <button className="desktop-hint" type="button" onClick={(event) => open("terminal", event.currentTarget)} inert={overview}>
         <TbTerminal2 aria-hidden size={21} />

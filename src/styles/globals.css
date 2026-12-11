@@ -250,6 +250,52 @@
 .desktop-hint small { color: #c7b7cb; margin-top: 3px; font-size: 11px; }
 .desktop-hint code { color: #b1e5c6; font-size: 10px; }
 
+/* Neofetch welcome card, centred in the space between the dock and the desktop shortcuts. */
+.desktop-center {
+  position: absolute;
+  z-index: 1;
+  inset: var(--bar-height) clamp(150px, 15vw, 240px) 80px clamp(86px, 9vw, 152px);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 260ms ease, visibility 0s linear 0s;
+}
+.desktop-center[data-covered="true"] { opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 200ms; }
+.neofetch {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(20px, 3vw, 40px);
+  width: min(100%, 780px);
+  padding: 26px 30px;
+  border: 1px solid #eac5e22e;
+  border-radius: 16px;
+  background: #180f1dcc;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px #0a04104d;
+  font: 13px/1.65 var(--font-mono);
+  color: #e8dcea;
+  pointer-events: auto;
+  animation: item-arrive 640ms 120ms cubic-bezier(.18, .8, .25, 1) both;
+}
+.neofetch-logo { flex: none; width: clamp(96px, 11vw, 150px); height: auto; color: #e95420; stroke-width: 1.4; margin-top: 26px; }
+.neofetch-info { min-width: 0; flex: 1; }
+.neofetch-prompt { color: #9c8aa3; font-size: 12px; }
+.neofetch-prompt span { color: #8ae234; }
+.neofetch-host { margin-top: 6px; color: var(--color-accent); font-weight: 700; font-size: 15px; }
+.neofetch-rule { overflow: hidden; color: #6f5d77; white-space: nowrap; line-height: 1; margin-bottom: 6px; }
+.neofetch dl > div { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 10px; }
+.neofetch dt { color: var(--color-accent); font-weight: 700; }
+.neofetch dd { min-width: 0; }
+.neofetch dd button { text-align: left; text-decoration: underline dotted #ffffff55; text-underline-offset: 3px; }
+.neofetch dd button:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.neofetch-status i { display: inline-block; width: 8px; height: 8px; margin-right: 2px; border-radius: 50%; background: #8ae234; box-shadow: 0 0 8px #8ae234aa; }
+.neofetch-colors { display: flex; margin: 12px 0 18px; }
+.neofetch-colors i { width: 24px; height: 14px; }
+.neofetch-actions { display: flex; flex-wrap: wrap; gap: 10px; font-family: var(--font-sans, inherit); }
+@media (max-width: 1120px) { .desktop-center { right: 16px; } }
+@media (max-width: 960px) { .neofetch-logo { display: none; } }
+@media (max-height: 620px) { .desktop-center { display: none; } }
+
 .window-workspace {
   position: absolute;
   z-index: 2;
